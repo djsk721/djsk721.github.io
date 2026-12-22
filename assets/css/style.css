@@ -2,6 +2,34 @@
    Modern Design System for Jekyll Blog
    =================================================================== */
 
+@font-face {
+  font-family: 'Pretendard';
+  src: url('../fonts/pretendard-1.3.9/Pretendard-Regular.subset.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('../fonts/pretendard-1.3.9/Pretendard-Medium.subset.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('../fonts/pretendard-1.3.9/Pretendard-SemiBold.subset.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('../fonts/pretendard-1.3.9/Pretendard-Bold.subset.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   /* Color Palette */
   --color-primary: #2563eb;
@@ -60,7 +88,7 @@
   --font-size-4xl: 2.25rem;   /* 36px */
   
   /* Font Families */
-  --font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+  --font-family-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
   --font-family-mono: 'SF Mono', 'Fira Code', 'Roboto Mono', Monaco, Consolas, monospace;
   
   /* Line Heights */
@@ -156,6 +184,10 @@ body {
   overflow-wrap: break-word;
 }
 
+button, input, select, textarea {
+  font: inherit;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -206,11 +238,14 @@ a:hover, a:focus {
 }
 
 .header-inner {
-  height: var(--header-height);
+  min-height: var(--header-height);
   gap: var(--space-12);
 }
 
 .site-title {
+  min-width: 0;
+  line-height: 1.35;
+  text-wrap: balance;
   gap: 10px;
   font-size: var(--font-size-lg);
   font-weight: 700;
@@ -247,7 +282,23 @@ a:hover, a:focus {
 .nav-link[aria-current] {
   color: var(--color-primary);
   font-weight: 700;
-  box-shadow: 0 2px var(--color-primary);
+  position: relative;
+}
+
+.nav-link[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+}
+
+.site-nav,
+.header-actions,
+.header-actions > *,
+.mobile-menu-toggle {
+  flex: none;
+  white-space: nowrap;
 }
 
 .header-actions {
@@ -268,7 +319,6 @@ a:hover, a:focus {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
   font-weight: 500;
-  white-space: nowrap;
 }
 
 .header-actions :is(a, button) {
@@ -302,13 +352,13 @@ html[data-theme="dark"] .theme-light {
   display: inline;
 }
 
-@media (max-width: 880px) {
+@media (max-width: 55em) {
   .header-inner, .header-actions, .site-nav ul {
     gap: var(--space-5);
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.999em) {
   .header-inner, .header-actions {
     gap: var(--space-4);
   }
@@ -343,7 +393,7 @@ html[data-theme="dark"] .theme-light {
   }
 }
 
-@media (max-width: 419px) {
+@media (max-width: 26.25em) {
   .header-inner, .header-actions {
     gap: var(--space-3);
   }
@@ -412,6 +462,7 @@ html[data-theme="dark"] .theme-light {
 }
 
 .list-toolbar {
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-2);
   padding-bottom: var(--space-4);
@@ -433,6 +484,7 @@ html[data-theme="dark"] .theme-light {
 }
 
 .list-controls {
+  margin-left: auto;
   gap: var(--space-4);
 }
 
@@ -524,27 +576,31 @@ html[data-theme="dark"] .theme-light {
   row-gap: 0;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.999em) {
   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(38%, 10rem);
+    gap: 0 var(--space-2);
     margin-bottom: var(--space-6);
-    padding-block: var(--space-8);
-    position: relative;
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  .hero > div {
+    display: contents;
   }
 
   .hero-art {
-    position: absolute;
-    width: min(40%, 10rem);
-    right: -4px;
-    top: 10px;
+    grid-area: 1 / 2;
+    width: 100%;
     margin: 0;
   }
 
   .hero h1 {
-    font-size: clamp(1.5rem, 6.6vw, 2rem);
-    margin-bottom: var(--space-5);
+    font-size: clamp(1.375rem, 6.6vw, 2rem);
   }
 
   .hero p {
+    grid-column: 1 / -1;
     text-wrap: balance;
     font-size: var(--font-size-sm);
   }
@@ -575,6 +631,7 @@ html[data-theme="dark"] .theme-light {
 }
 
 .list-title-group {
+  max-width: 100%;
   display: flex;
   align-items: center;
   position: relative;
@@ -591,8 +648,8 @@ html[data-theme="dark"] .theme-light {
   height: 100%;
 }
 
-@media (max-width: 1023px) {
-  .list-title-group:has(.category-select:not([hidden])) {
+@media (max-width: 63.999em) {
+  .list-title-group {
     padding-right: 22px;
   }
 
@@ -632,7 +689,7 @@ html[data-theme="dark"] .theme-light {
   margin-bottom: 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .post-row-date {
     margin-left: auto;
     order: 1;
@@ -663,7 +720,7 @@ html[data-theme="dark"] .theme-light {
   }
 }
 
-@media (max-width: 374px) {
+@media (max-width: 23.4375em) {
   .site-title {
     font-size: var(--font-size-sm);
   }
@@ -679,10 +736,6 @@ html[data-theme="dark"] .theme-light {
   .list-controls {
     flex-shrink: 0;
     gap: var(--space-2);
-  }
-
-  .list-title-group h2 {
-    overflow-wrap: anywhere;
   }
 
   #compactMode {
@@ -794,7 +847,7 @@ a.chip--category:focus {
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .content-layout {
     grid-template-columns: 15rem minmax(0, 1fr);
     gap: clamp(3rem, 5vw, 5rem);
@@ -986,7 +1039,7 @@ a.chip--category:focus {
   min-width: 1px;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 39.999em) {
   .pagination-wrapper {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1168,7 +1221,7 @@ article.content article {
   font-weight: 500;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .post-layout {
     grid-template-columns: minmax(0, var(--width-post)) var(--width-toc);
     justify-content: center;
@@ -1224,7 +1277,7 @@ article.content article {
   padding: var(--space-2) 0;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 47.999em) {
   .post-layout, .content-layout:has(.page) {
     padding-top: var(--space-6);
   }
@@ -1646,13 +1699,13 @@ time {
   white-space: nowrap;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .category-filter-bar {
     display: none;
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 39.999em) {
   .category-post-item a {
     flex-direction: column;
     align-items: flex-start;
@@ -1814,7 +1867,7 @@ time {
   color: var(--color-text-muted);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .command-palette-panel {
     margin-top: var(--space-5);
     max-height: 75dvh;

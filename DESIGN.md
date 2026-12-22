@@ -61,7 +61,9 @@ Syntax (공통): keyword `#93c5fd` · string `#86efac` · number `#fbbf24` · co
 
 ## 4. Typography
 
-- Sans: `Apple SD Gothic Neo, Noto Sans KR, -apple-system, ...` / Mono: `SF Mono, Fira Code, ...`
+- 한글과 영문은 사이트에 포함된 Pretendard 1.3.9를 사용한다. 본문과 메뉴, 폼 요소에 400·500·600·700 굵기를 적용하고, 글꼴 로딩 중에는 시스템 글꼴을 쓴다.
+- 로고의 `jh.`는 기존 세리프체를, 코드는 `SF Mono, Fira Code, ...`를 유지한다.
+- 반응형 기준은 브라우저 기본 글꼴 크기를 따르는 `em` 단위다. 문서의 픽셀 기준은 기본 글꼴 16px일 때의 값이다.
 - **한글 규칙**: `word-break: keep-all` + `overflow-wrap: break-word` (어절 단위 줄바꿈)
 - 본문 line-height 1.8 (한글 가독), 제목 1.25, 코드 1.7
 - Scale: xs .75 / sm .875 / base 1 / lg 1.125 / xl 1.25 / 2xl 1.5 / 3xl 1.875 / 4xl 2.25rem

@@ -20,7 +20,7 @@
           <p>{{ site.description | escape }}</p>
           <p class="hero-meta">총 {{ site.posts | size }}개의 글 <span>·</span> {{ site.categories | size }}개의 카테고리</p>
         </div>
-        <img class="hero-art" src="{{ '/assets/images/desk.svg' | relative_url }}" alt="" width="440" height="200">
+        <img class="hero-art" src="{{ '/assets/images/desk.svg' | relative_url }}?v={{ asset_version }}" alt="" width="440" height="200">
       </section>
       {% endif %}
       <div class="content-layout">

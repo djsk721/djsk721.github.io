@@ -53,4 +53,4 @@ permalink: /
   {% endfor %}
 </ul>
 
-<script src="{{ '/assets/js/posts.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/posts.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
