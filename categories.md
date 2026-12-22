@@ -1,14 +1,14 @@
 ---
 layout: page
-title: Categories
-description: Browse posts grouped by category.
+title: 카테고리
+description: 주제별로 글을 모아봅니다.
 permalink: /categories/
 ---
 
 {% assign sorted_categories = site.categories | sort %}
 
 <div class="categories-archive">
-  <p class="categories-filter-status" aria-live="polite">전체 카테고리와 글을 보고 있습니다.</p>
+  <p class="categories-filter-status" aria-live="polite">총 {{ site.posts | size }}개의 글 · {{ site.categories | size }}개의 카테고리</p>
 
   <div class="category-filter-bar" role="group" aria-label="카테고리 필터">
     <button type="button" class="chip filter-chip is-active" data-cat-filter="" aria-pressed="true">
@@ -19,7 +19,7 @@ permalink: /categories/
       {% assign category_id = category_name | slugify %}
       {% assign category_posts = category[1] %}
       <button type="button" class="chip filter-chip" data-cat-filter="{{ category_id }}" aria-pressed="false">
-        {{ category_name }} <span class="filter-count">{{ category_posts | size }}</span>
+        {% include category-name.html name=category_id %} <span class="filter-count">{{ category_posts | size }}</span>
       </button>
     {% endfor %}
   </div>
@@ -31,17 +31,17 @@ permalink: /categories/
       {% assign category_posts = category[1] %}
       <section class="category-section" id="{{ category_id }}" data-category-id="{{ category_id }}">
         <header class="category-section-header">
-          <h2>{{ category_name }}</h2>
+          <h2>{% include category-name.html name=category_id %}</h2>
           <p>{{ category_posts | size }}개의 글</p>
         </header>
 
         <ul class="category-post-list">
           {% for post in category_posts %}
             <li class="category-post-item">
-              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-              <time datetime="{{ post.date | date_to_xmlschema }}">
-                {{ post.date | date: "%Y. %m. %d." }}
-              </time>
+              <a href="{{ post.url | relative_url }}">
+                <span>{{ post.title | escape }}</span>
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %m. %d" }}</time>
+              </a>
             </li>
           {% endfor %}
         </ul>
@@ -64,7 +64,7 @@ permalink: /categories/
   var status = archive.querySelector('.categories-filter-status');
   var filterChips = Array.from(archive.querySelectorAll('.filter-chip'));
   var filterLinks = Array.from(document.querySelectorAll('[data-category-filter]'));
-  var allLink = document.querySelector('.sidebar-category-link-all');
+
 
   function syncChips(activeId) {
     filterChips.forEach(function(chip) {
@@ -75,7 +75,8 @@ permalink: /categories/
   }
 
   function updateFilter() {
-    var activeFilter = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    var activeFilter = window.location.hash.slice(1);
+    try { activeFilter = decodeURIComponent(activeFilter); } catch (e) { activeFilter = ''; }
     var hasMatch = Boolean(activeFilter) && sections.some(function(section) {
       return section.dataset.categoryId === activeFilter;
     });
@@ -99,28 +100,37 @@ permalink: /categories/
       if (activeId) {
         status.textContent = '「' + matchedName + '」 카테고리의 글을 보고 있습니다.';
       } else {
-        status.textContent = '전체 카테고리와 글을 보고 있습니다.';
+        status.textContent = '총 {{ site.posts | size }}개의 글 · {{ site.categories | size }}개의 카테고리';
       }
     }
 
     filterLinks.forEach(function(link) {
-      link.classList.toggle('is-active', activeId && link.dataset.categoryFilter === activeId);
+      var active = link.dataset.categoryFilter === activeId;
+      link.classList.toggle('is-active', active);
+      link.setAttribute('aria-current', String(active));
     });
-
-    if (allLink) {
-      allLink.classList.toggle('is-active', !activeId);
-    }
   }
 
   filterChips.forEach(function(chip) {
     chip.addEventListener('click', function() {
       var target = chip.dataset.catFilter;
       if (target) {
-        window.location.hash = target;
+        history.pushState(null, '', '#' + target);
+        updateFilter();
       } else if (window.location.hash) {
         history.pushState(null, '', window.location.pathname);
         updateFilter();
       }
+    });
+  });
+
+  filterLinks.forEach(function(link) {
+    link.addEventListener('click', function(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState(null, '', link.href);
+      updateFilter();
+      window.scrollTo(0, 0);
     });
   });
 

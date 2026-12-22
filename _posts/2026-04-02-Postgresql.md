@@ -138,7 +138,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO master;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO readonly_role;
 ```
 
-> ⚠️ 롤/계정/암호/DB/스키마명 등은 반드시 사내 정책에 맞게 사용하세요.  
+> 롤/계정/암호/DB/스키마명 등은 반드시 사내 정책에 맞게 사용하세요.<br>
 > 예시 암호, 계정명, DB명, IP 등은 실서비스에 노출 금지.
 
 ---

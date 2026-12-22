@@ -1,27 +1,15 @@
-<aside class="content-sidebar" aria-label="카테고리 사이드바">
-  <div class="sidebar-card">
-    <h2 class="sidebar-title">Categories</h2>
-    {% assign sorted_categories = site.categories | sort %}
-    {% if sorted_categories.size > 0 %}
-    <a href="{{ '/categories/' | relative_url }}" class="sidebar-category-link sidebar-category-link-all">
-      <span>전체 카테고리</span>
-      <span class="sidebar-category-count">{{ sorted_categories | size }}</span>
+{% assign sorted_categories = site.categories | sort %}
+<aside class="content-sidebar" aria-label="카테고리">
+  <h2 class="sidebar-title">카테고리</h2>
+  <a href="{% if page.url == '/' %}{{ '/' | relative_url }}{% else %}{{ '/categories/' | relative_url }}{% endif %}" class="sidebar-category-link is-active" data-category-filter="" aria-current="true">
+    전체 글
+    <span class="sidebar-category-count">{{ site.posts | size }}</span>
+  </a>
+  {% for category in sorted_categories %}
+    {% assign category_id = category[0] | slugify %}
+    <a href="{{ '/categories/' | relative_url }}#{{ category_id }}" class="sidebar-category-link" data-category-filter="{{ category_id }}">
+      {% include category-name.html name=category_id %}
+      <span class="sidebar-category-count">{{ category[1] | size }}</span>
     </a>
-    <ul class="sidebar-category-list">
-      {% for category in sorted_categories %}
-        {% assign category_name = category[0] %}
-        {% assign category_posts = category[1] %}
-        {% assign category_id = category_name | slugify %}
-        <li>
-          <a href="{{ '/categories/#' | append: category_id | relative_url }}" class="sidebar-category-link" data-category-filter="{{ category_id }}">
-            <span>{{ category_name }}</span>
-            <span class="sidebar-category-count">{{ category_posts | size }}</span>
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-    {% else %}
-    <p class="sidebar-empty">아직 카테고리가 없습니다.</p>
-    {% endif %}
-  </div>
+  {% endfor %}
 </aside>

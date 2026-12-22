@@ -1,7 +1,8 @@
 ---
 title: "RAG를 위한 pgvector 실전 정리"
 date: 2026-06-09
-categories: [MLOps]
+description: PostgreSQL에서 pgvector로 임베딩을 저장하고, 벡터 인덱스와 하이브리드 검색을 구성합니다.
+categories: [mlops]
 tags: [pgvector, postgres, rag, vector search, 벡터검색, 하이브리드, 인덱스, ANN, 실전구성]
 ---
 

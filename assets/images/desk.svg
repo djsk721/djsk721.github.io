@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100" shape-rendering="crispEdges" fill="#172e58">
+  <defs>
+    <path id="spark" d="M-1-5h2v3h1v1h3v2H2v1H1v3h-2V2h-1V1h-3v-2h3v-1h1z"/>
+    <path id="plus" d="M-1-3h2v2h2v2H1v2h-2V1h-2v-2h2z"/>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><path fill="#83affc" d="M0 0h1v1H0z"/></pattern>
+    <pattern id="keys" width="5" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h4v1H0z" fill="#4266a5"/></pattern>
+  </defs>
+  <path fill="url(#dots)" d="M43 29h30v28H43zm92 8h36v36h-36z"/>
+  <g fill="#2563eb">
+    <use href="#spark" x="50" y="22"/><use href="#spark" x="177" y="36"/>
+    <use href="#plus" x="18" y="54"/><use href="#plus" x="148" y="16"/>
+    <path d="M28 33h2v2h-2zm35-23h2v2h-2zm133 34h2v2h-2zm-40 2h2v2h-2z"/>
+  </g>
+  <g fill="#83affc">
+    <use href="#plus" x="163" y="26"/><use href="#plus" x="63" y="39"/>
+    <use href="#plus" x="202" y="61"/><path d="M35 17h2v2h-2zm17 20h2v2h-2zm135-16h2v2h-2z"/>
+  </g>
+  <!-- Desk -->
+  <path d="M16 80h186v2H16zm-7 0h4v2H9zm196 0h7v2h-7z"/>
+  <path fill="#83affc" d="M27 84h37v1H27zm22 4h14v1H49zm93-4h48v1h-48zm15 4h19v1h-19zM78 92h44v1H78z"/>
+  <!-- Potted plant -->
+  <path d="M39 64v-4h-5v-2h-3v-3h-3v-4h-2v-6h6v2h4v3h3V39h2v-5h2v-4h4v3h2v4h2v10h3v-3h4v-2h5v7h-2v4h-3v3h-4v2h-6v6z"/>
+  <path fill="#2563eb" d="M30 48h2v2h4v2h3v4h2v3h-3v-2h-4v-3h-2v-3h-2zm13-9h1v-5h2v4h2v10h-2v5h-3zm7 13h3v-3h3v-2h4v2h-2v4h-4v2h-4z"/>
+  <path fill="#83affc" d="M43 39h2v9h-2zm-10 11h3v2h-3zm22-2h3v2h-3z"/>
+  <path d="M32 62h25v7h-2v7h-2v5H36v-4h-2v-8h-2z"/>
+  <path fill="#edf5ff" d="M34 64h21v3H34zm2 5h17v6h-2v4H38v-3h-2z"/>
+  <path fill="#83affc" d="M49 64h6v3h-6zm-1 5h5v6h-2v4h-5v-3h2z"/>
+  <path fill="#c6ddff" d="M36 69h12v2H36z"/>
+  <!-- CRT case and inset screen -->
+  <path d="M73 13h59v2h4v2h3v4h2v41h-2v4h-3v3H73v-2h-3v-3h-2V18h2v-3h3z"/>
+  <path fill="#83affc" d="M75 15h56v2h4v2h2v3h2v39h-2v4h-3v2H75z"/>
+  <path fill="#4266a5" d="M125 17h2v3h2v42h-2v3h-2zm7 9h2v14h-2zm4 0h1v14h-1z"/>
+  <path fill="#edf5ff" d="M73 16h49v2h3v3h1v42h-2v2H73v-2h-2V19h2z"/>
+  <path fill="#c6ddff" d="M72 60h51v-2h2V22h1v41h-2v2H73v-2h-2v-5h1z"/>
+  <path fill="#83affc" d="M77 20h41v2h3v3h1v28h-2v2H76v-2h-2V23h3z"/>
+  <path d="M79 22h37v2h3v3h1v22h-2v3H78v-2h-2V26h1v-2h2z"/>
+  <path fill="#2563eb" d="M81 25h34v2h2v21h-2v2H81v-2h-2V27h2z"/>
+  <path fill="#83affc" d="M81 27h9v1h-7v2h-2z"/>
+  <path fill="#fff" d="M90 30h3v3h-3zm-2 5h5v9h-2v2h-6v-2h-2v-3h3v2h4v-6h-2zm8-5h3v6h2v-1h3v2h2v6h-3v-6h-2v1h-2v5h-3zm13 10h3v3h-3z"/>
+  <path d="M76 58h5v2h-5zm30 0h14v2h-14z"/>
+  <path fill="#2563eb" d="M77 58h3v2h-3z"/>
+  <!-- Drive -->
+  <path d="M66 67h76v14H66z"/>
+  <path fill="#c6ddff" d="M68 69h59v10H68z"/>
+  <path fill="#83affc" d="M129 69h11v10h-11z"/>
+  <path fill="#4266a5" d="M131 71h1v6h-1zm3 0h1v6h-1zm3 0h1v6h-1z"/>
+  <path d="M72 72h4v4h-4zm8 1h3v2h-3zm20 0h22v2h-22z"/>
+  <!-- Keyboard and mouse -->
+  <path d="M74 78h48v2h2v3h2v3h1v5H68v-5h1v-3h2v-3h3z"/>
+  <path fill="#edf5ff" d="M75 80h46v2h2v3h2v2H71v-2h2v-3h2z"/>
+  <path fill="url(#keys)" d="M75 81h46v5H74z"/>
+  <path fill="#83affc" d="M70 87h55v2H70z"/>
+  <path d="M132 85h2v-2h4v-4h2v4h4v2h2v5h-14z"/>
+  <path fill="#c6ddff" d="M134 86h2v-1h6v1h2v2h-10z"/>
+  <!-- Sleeping cat -->
+  <path d="M151 79v-4h-2V61h2v-6h4v2h3v3h3v2h5v-2h3v-3h3v-2h3v9h7v2h4v2h3v5h3v-2h2v-7h-2v-5h3v-2h4v3h2v13h-2v4h-3v2h-4v2h-39v-2z"/>
+  <path fill="#83affc" d="M180 74h13v-2h3v-9h-2v-3h4v2h1v10h-2v4h-3v2h-14z"/>
+  <path fill="#c6ddff" d="M172 66h9v2h4v2h2v6h-2v3h-17z"/>
+  <path fill="#83affc" d="M177 66h3v4h-3zm5 2h2v5h-2z"/>
+  <path fill="#edf5ff" d="M151 62h2v-4h2v2h2v2h3v2h7v-2h3v-2h2v-2h1v16h-1v3h-4v2h-12v-2h-3v-2h-2z"/>
+  <path fill="#83affc" d="M153 60h2v2h2v2h-4zm17 2h2v-2h1v5h-5v-2h2zm-10 2h3v4h-3zm5 0h2v3h-2z"/>
+  <path d="M154 70h5v2h-5zm11 0h5v2h-5zm-5 3h4v1h-1v1h-2v-1h-1zm11 4h2v-3h2v2h5v1h-7v2h-2z"/>
+  <path fill="#2563eb" d="M159 51h6v2h-2v2h-2v1h4v1h-6v-2h2v-2h2v-1h-4zm-10-10h7v2h-2v2h-2v2h4v2h-7v-2h1v-2h2v-2h-3z"/>
+</svg>

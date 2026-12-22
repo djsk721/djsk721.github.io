@@ -72,20 +72,21 @@ Syntax (공통): keyword `#93c5fd` · string `#86efac` · number `#fbbf24` · co
 
 ### Post List Row (홈 — 카드 그리드 대체)
 - flat row, 행 구분은 `border-bottom` hairline. 박스/그림자/둥근테두리 없음
-- 구조: `[chip] 제목 ······ 날짜` / 아래 설명(sm, muted, 1줄 clamp) / 아래 태그
+- 기본 목록은 첫 줄에 카테고리 칩·읽기 시간·날짜, 아래에 제목과 요약, 태그를 배치한다. 요약은 데스크톱 1줄, 모바일 2줄로 제한한다.
+- 간단히 보기에서는 카테고리·제목·날짜만 표시한다. 표시 방식은 브라우저에 저장한다.
 - 태그는 **최대 2개 + `+N`** 축약 (홈 한정)
 - hover: row 배경 `--color-background-alt`만 (translate/그림자 금지), 제목 색 유지
-- hero: 좌측 정렬, 배경 그라디언트 제거(flat), 제목 3xl + 설명 + "총 N개의 글" 메타
+- hero: 좌측 정렬, 배경 그라디언트 제거(flat), 제목 + 설명 + "총 N개의 글" 메타
 
 ### Header (sticky)
 - 높이 4rem, 하단 hairline, backdrop blur
-- nav-current: 텍스트 색 + **하단 2px 인디케이터** (색상만으로 구분 금지)
-- 우측: 검색 버튼(`Ctrl K` 키 힌트 표시, 아이콘+텍스트) · 테마 토글(아이콘 버튼)
-- 모바일: 햄버거 + 검색/테마 아이콘 유지
+- `aria-current="page"`: 텍스트 색 + **하단 2px 인디케이터** (색상만으로 구분 금지)
+- 헤더에는 서명처럼 기울인 `jh.`와 블로그 이름을 배치한다. 오른쪽에 검색(`Ctrl K`), GitHub, 테마 전환을 글자로 표시한다.
+- 모바일은 검색, 테마, 메뉴를 짧은 글자로 표시한다. 폭이 420px 미만일 때는 서명을 생략한다.
 
 ### Command Palette (Ctrl/Cmd+K)
 - overlay: `rgba(0,0,0,.5)` 배경 + 중앙 패널(radius-lg, surface, border, shadow-lg)
-- 입력 즉시 필터(제목·설명·카테고리·태그 대상, 대소문자 무시), 결과 없으면 빈 상태 문구
+- 입력한 단어를 모두 포함하는 글을 즉시 필터(제목·설명·카테고리·태그 대상, 대소문자 무시), 결과 없으면 빈 상태 문구
 - 키보드: ↑↓ 이동 / Enter 이동 / Esc 닫기 / 클릭 닫기. 활성 항목 배경 alt
 - 열림 때 body 스크롤 잠금, 닫히면 해제. 검색 데이터는 인라인 JSON (`#search-data`)
 
@@ -100,11 +101,11 @@ Syntax (공통): keyword `#93c5fd` · string `#86efac` · number `#fbbf24` · co
 - hover: primary bg + white. 필터바의 활성 칩은 `is-active` (primary 채움)
 
 ### Categories 페이지
-- 상단 칩 필터바: `전체 N` + 카테고리별 `이름 N` — 클릭 시 해당 섹션만 표시, URL hash 동기화(기존 딥링크 유지)
+- 모바일 상단 칩 필터바: `전체 N` + 카테고리별 `이름 N` — 클릭 시 해당 섹션만 표시, URL hash 동기화(기존 딥링크 유지)
 - 섹션/행 구조는 유지, 행 hover는 배경 alt
 
 ### Sidebar (목록 페이지)
-- flat: 카드 테두리/그림자 제거, 제목 + 링크 리스트 + 우측 개수(muted)
+- 카테고리 이름과 글 수를 양쪽으로 정렬한다. 선택한 항목은 왼쪽 파란 선과 굵은 글자로 구분한다.
 - sticky top = header + 여백
 
 ### Code / Table / 반응형 오버플로
@@ -116,8 +117,8 @@ Syntax (공통): keyword `#93c5fd` · string `#86efac` · number `#fbbf24` · co
 
 - `:focus-visible` 2px primary outline + 2px offset (다크에선 밝은 blue)
 - 필터/검색 결과 수 변화는 aria-live 영역 안내, 팔레트 입력은 combobox 패턴(aria-expanded/activedescendant)
-- 테마 토글은 `aria-label` + `aria-pressed`, 시스템 설정 기본 + localStorage 기억
-- 대비 ≥ 4.5:1 (다크 muted #8b949e on #0d1117 = 5.0:1 ✅)
+- 테마 버튼은 다음 모드를 글자와 `aria-label`로 안내한다. 시스템 설정을 기본으로 따르고 선택은 localStorage에 저장한다.
+- 대비 ≥ 4.5:1 (다크 muted #8b949e on #0d1117 = 5.0:1)
 - `prefers-reduced-motion` 존중 (기존 블록 유지)
 
 ## 7. Motion
@@ -130,3 +131,9 @@ Syntax (공통): keyword `#93c5fd` · string `#86efac` · number `#fbbf24` · co
 - 검색은 클라이언트 필터(전문 검색 아님) — 30여 편 규모에 충분
 - 페이지네이션 미사용 — 홈 전체 목록
 - MathJax post 한정 로드
+
+## 9. 홈 일러스트와 탐색
+
+- 장식용 픽셀 아트 팔레트는 잉크 #172e58, 그림자 #4266a5, 블루 #2563eb, 중간색 #83affc, 밝은 면 #c6ddff, 하이라이트 #edf5ff, 흰색 #ffffff를 쓴다.
+- 홈 인사말은 넓은 화면에서 48px까지 확장한다. 모바일에선 일러스트보다 인사말과 글 목록을 우선한다.
+- 홈 사이드바에서 바로 카테고리를 선택할 수 있다. 작은 화면은 목록 상단 선택 메뉴로 대체한다. 카테고리와 정렬은 URL의 `category`, `order`로 유지한다.

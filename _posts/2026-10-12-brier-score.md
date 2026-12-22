@@ -1,6 +1,7 @@
 ---
 title: "Brier Score: 확률 예측을 평가하는 방법"
 date: 2026-10-12
+description: Brier Score의 계산법을 예제로 살펴보고, 예측 확률의 정확도와 보정 상태를 해석합니다.
 categories: [ai]
 tags: [brier-score, calibration, classification, probability, metric]
 ---

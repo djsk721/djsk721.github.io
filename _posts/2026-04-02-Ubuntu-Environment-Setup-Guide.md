@@ -82,7 +82,7 @@ sudo usermod -aG sudo [username]
 
 <aside>
 
-💡 **참고** https://mungiyo.tistory.com/14
+**참고** https://mungiyo.tistory.com/14
 
 </aside>
 

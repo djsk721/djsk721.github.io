@@ -1,6 +1,7 @@
 ---
 title: "NVIDIA API와 OpenClaw 기반 텔레그램 봇 구축 정리"
 date: 2026-06-19
+description: NVIDIA API 키 발급부터 OpenClaw 설정, 텔레그램 봇 연결까지 단계별로 살펴봅니다.
 categories: [ai]
 tags: [nvidia, telegram, openclaw, bot, api, gpu, telegram-bot]
 ---

@@ -1,75 +1,40 @@
 <header class="site-header">
-  <div class="header-inner">
-    <h1 class="site-title">
-      <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    </h1>
+  <div class="header-inner container">
+    <a class="site-title" href="{{ '/' | relative_url }}">
+      <span class="site-signature" aria-hidden="true">jh<span>.</span></span>
+      <span>{{ site.title }}</span>
+    </a>
 
-    <nav class="site-nav" id="siteNav">
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
       <ul>
-        <li>
-          <a href="{{ '/' | relative_url }}" class="nav-link {% if page.url == '/' %}nav-current{% endif %}">
-            홈
-          </a>
-        </li>
+        <li><a href="{{ '/' | relative_url }}" class="nav-link" {% if page.url == '/' %}aria-current="page"{% endif %}>홈</a></li>
         {% assign nav_pages = site.pages | sort: "title" %}
         {% for item in nav_pages %}
           {% if item.title and item.url != '/404.html' and item.url != '/' %}
-          <li>
-            <a href="{{ item.url | relative_url }}" class="nav-link {% if page.url == item.url %}nav-current{% endif %}">
-              {{ item.title }}
-            </a>
-          </li>
+          <li><a href="{{ item.url | relative_url }}" class="nav-link" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
           {% endif %}
         {% endfor %}
+        {% assign profile = site.categories.introduction | last %}
+        {% if profile %}
+        <li><a href="{{ profile.url | relative_url }}" class="nav-link" {% if page.url == profile.url %}aria-current="page"{% endif %}>소개</a></li>
+        {% endif %}
       </ul>
     </nav>
 
     <div class="header-actions">
-      <button
-        class="search-trigger"
-        id="searchTrigger"
-        type="button"
-        aria-label="게시물 검색 열기"
-        aria-haspopup="dialog"
-        aria-controls="commandPalette"
-      >
-        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.35-4.35"></path>
-        </svg>
-        <span class="search-trigger-label">검색</span>
+      <button class="search-trigger" id="searchTrigger" type="button"
+        aria-label="게시물 검색 열기" aria-haspopup="dialog" aria-controls="commandPalette">
+        검색
         <kbd class="search-trigger-kbd" id="searchKbd">Ctrl K</kbd>
       </button>
-
-      <button
-        class="theme-toggle"
-        id="themeToggle"
-        type="button"
-        aria-label="테마 전환"
-        aria-pressed="false"
-      >
-        <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-        </svg>
+      <a class="github-link" href="https://github.com/{{ site.author.github }}" aria-label="GitHub 프로필">GitHub</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="테마 전환">
+        <span class="theme-dark">다크</span><span class="theme-light">라이트</span><span class="theme-suffix">&nbsp;모드</span>
       </button>
     </div>
 
-    <button
-      class="mobile-menu-toggle"
-      id="mobileMenuToggle"
-      type="button"
-      aria-label="메뉴 열기"
-      aria-controls="siteNav"
-      aria-expanded="false"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button"
+      aria-label="메뉴 열기" aria-controls="siteNav" aria-expanded="false">메뉴</button>
   </div>
 </header>
 
@@ -86,7 +51,6 @@
 
   function syncToggle() {
     var dark = root.getAttribute('data-theme') === 'dark';
-    toggle.setAttribute('aria-pressed', String(dark));
     toggle.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
   }
 
@@ -95,6 +59,7 @@
     toggle.addEventListener('click', function() {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
+      stored = next;
       try { localStorage.setItem('theme', next); } catch (e) {}
       syncToggle();
     });
@@ -104,6 +69,7 @@
     try { stored = localStorage.getItem('theme'); } catch (e) {}
     if (!stored && media.addEventListener) {
       media.addEventListener('change', function(e) {
+        if (stored) return;
         root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
         syncToggle();
       });
@@ -114,35 +80,24 @@
   var siteNav = document.getElementById('siteNav');
 
   if (mobileToggle && siteNav) {
+    function setMenu(open) {
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      mobileToggle.textContent = open ? '닫기' : '메뉴';
+      siteNav.classList.toggle('is-active', open);
+    }
+
     mobileToggle.addEventListener('click', function() {
-      var isExpanded = this.getAttribute('aria-expanded') === 'true';
-
-      this.setAttribute('aria-expanded', String(!isExpanded));
-      this.setAttribute('aria-label', isExpanded ? '메뉴 열기' : '메뉴 닫기');
-      this.classList.toggle('is-active', !isExpanded);
-      siteNav.classList.toggle('is-active', !isExpanded);
+      setMenu(!siteNav.classList.contains('is-active'));
     });
-
     document.addEventListener('click', function(e) {
-      if (siteNav.classList.contains('is-active')) {
-        if (!mobileToggle.contains(e.target) && !siteNav.contains(e.target)) {
-          siteNav.classList.remove('is-active');
-          mobileToggle.classList.remove('is-active');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-          mobileToggle.setAttribute('aria-label', '메뉴 열기');
-        }
-      }
+      if (!mobileToggle.contains(e.target)) setMenu(false);
     });
-
-    siteNav.querySelectorAll('a').forEach(function(link) {
-      link.addEventListener('click', function() {
-        if (siteNav.classList.contains('is-active')) {
-          siteNav.classList.remove('is-active');
-          mobileToggle.classList.remove('is-active');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-          mobileToggle.setAttribute('aria-label', '메뉴 열기');
-        }
-      });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && siteNav.classList.contains('is-active')) {
+        setMenu(false);
+        mobileToggle.focus();
+      }
     });
   }
 })();

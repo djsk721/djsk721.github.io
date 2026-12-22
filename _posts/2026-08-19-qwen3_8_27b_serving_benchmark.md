@@ -1,6 +1,7 @@
 ---
 title: "Qwen3.8 27B 서빙 툴별 추론 성능 비교"
 date: 2026-08-19
+description: RTX 3090 두 장에서 Ollama, llama.cpp, vLLM의 추론 속도와 MTP 적용 효과를 비교합니다.
 categories: [ai]
 tags: [ai]
 ---

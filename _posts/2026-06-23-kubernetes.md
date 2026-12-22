@@ -1,7 +1,8 @@
 ---
 title: "쿠버네티스(Kubernetes, K8s) 개념과 핵심 구성 요소 정리"
 date: 2026-06-23
-categories: [MLOps]
+description: 쿠버네티스의 동작 원리와 Pod, Deployment, Service 등 핵심 구성 요소의 역할을 정리합니다.
+categories: [mlops]
 tags: [kubernetes, k8s, container, docker, devops, cloud-native]
 ---
 

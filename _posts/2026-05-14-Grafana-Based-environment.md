@@ -1,7 +1,8 @@
 ---
 title: "Prometheus + Grafana + NVIDIA DCGM 기반 GPU 통합 모니터링 환경 구축"
 date: 2026-05-14
-categories: [MLOps]
+description: Docker와 NVIDIA DCGM을 활용해 여러 GPU의 사용률, 온도, 전력 소비를 한눈에 확인하는 대시보드를 만듭니다.
+categories: [mlops]
 tags: [grafana, prometheus, gpu, dcgm, 모니터링, 환경구축, dashboard, exporter]
 ---
 

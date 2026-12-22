@@ -12,7 +12,7 @@ tags: [introduction, ai, resume, career]
 
 </aside>
 
-> 📎 [이력서(PDF) 바로보기 및 다운로드](/assets/files/CV_jhkim.pdf)
+> [이력서(PDF) 바로보기 및 다운로드](/assets/files/CV_jhkim.pdf)
 > 
 > 첨부파일: **CV_jhkim.pdf**
 
@@ -91,7 +91,7 @@ tags: [introduction, ai, resume, career]
 
 # 연락처
 
-- 📧 kimjunghyun696@gmail.com  
-- 👾 [github.com/makenotion](https://github.com/makenotion)  
-- ☎️ 010-5092-6972
+- kimjunghyun696@gmail.com
+- [github.com/makenotion](https://github.com/makenotion)
+- 010-5092-6972
 

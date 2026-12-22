@@ -7,7 +7,7 @@ tags: [nifti, nibabel, 의료영상, medical imaging, 파이썬, 이미지분석
 ---
 
 <aside>
-💡 **NiftTI** format: 헤더+3D array로 구성되며 dicom 이미지 프레임을 합친 것
+**NiftTI** format: 헤더+3D array로 구성되며 dicom 이미지 프레임을 합친 것
 
 </aside>
 

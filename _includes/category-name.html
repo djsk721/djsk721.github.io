@@ -1,0 +1,11 @@
+{%- case include.name -%}
+  {%- when 'ai' -%}AI
+  {%- when 'devops' -%}DevOps
+  {%- when 'mlops' -%}MLOps
+  {%- when 'python' -%}Python
+  {%- when 'medical' -%}Medical
+  {%- when 'paperreview' -%}Paper Review
+  {%- when 'tutorial' -%}Tutorial
+  {%- when 'introduction' -%}Introduction
+  {%- else -%}{{ include.name | escape }}
+{%- endcase -%}

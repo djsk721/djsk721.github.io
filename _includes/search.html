@@ -1,11 +1,6 @@
-<div class="command-palette" id="commandPalette" hidden>
-  <div class="command-palette-backdrop" data-palette-close></div>
-  <div class="command-palette-panel" role="dialog" aria-modal="true" aria-label="게시물 검색">
+<dialog class="command-palette" id="commandPalette" aria-label="게시물 검색">
+  <div class="command-palette-panel">
     <div class="command-palette-inputwrap">
-      <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <path d="m21 21-4.35-4.35"></path>
-      </svg>
       <input
         id="paletteInput"
         class="command-palette-input"
@@ -14,15 +9,20 @@
         aria-expanded="true"
         aria-controls="paletteResults"
         aria-autocomplete="list"
-        placeholder="게시물 검색..."
+        aria-label="검색어"
+        placeholder="제목, 설명, 카테고리, 태그 검색"
+        autofocus
         autocomplete="off"
       >
-      <kbd class="command-palette-esc">esc</kbd>
+      <button type="button" class="command-palette-esc" aria-label="검색 닫기" data-palette-close>닫기</button>
     </div>
     <ul class="command-palette-results" id="paletteResults" role="listbox" aria-label="검색 결과"></ul>
-    <div class="command-palette-footer">↑↓ 이동 · Enter 열기 · Esc 닫기</div>
+    <div class="command-palette-footer">
+      <span id="resultCount" role="status"></span>
+      <span>↑↓ 이동 · Enter 열기 · Esc 닫기</span>
+    </div>
   </div>
-</div>
+</dialog>
 
 <script id="search-data" type="application/json">
 [
@@ -31,7 +31,10 @@
     "title": {{ post.title | jsonify }},
     "url": {{ post.url | relative_url | jsonify }},
     "date": "{{ post.date | date: '%Y. %m. %d.' }}",
-    "category": {{ post.categories | jsonify | default: '[]' }},
+    {% assign category_id = post.categories.first | slugify %}
+    {% capture label %}{% include category-name.html name=category_id %}{% endcapture %}
+    "label": {{ label | strip | jsonify }},
+    "category": {{ post.categories | jsonify }},
     "tags": {{ post.tags | jsonify | default: '[]' }},
     "description": {{ post.description | jsonify | default: '""' }}
   }{% unless forloop.last %},{% endunless %}
@@ -49,6 +52,7 @@
     return;
   }
 
+  var resultCount = document.getElementById('resultCount');
   var posts = [];
   var activeIndex = -1;
   var visibleItems = [];
@@ -65,23 +69,27 @@
     return posts;
   }
 
-  function matches(post, query) {
+  function matches(post, terms) {
     var haystack = [
       post.title,
+      post.label,
       post.description || '',
       (post.category || []).join(' '),
       (post.tags || []).join(' ')
     ].join(' ').toLowerCase();
-    return haystack.indexOf(query) !== -1;
+    return terms.every(function(term) { return haystack.includes(term); });
   }
 
   function render(query) {
     var data = loadPosts();
     var q = query.trim().toLowerCase();
+    var terms = q.split(/\s+/);
     var results = data.filter(function(post) {
-      return !q || matches(post, q);
+      return !q || matches(post, terms);
     });
 
+    resultCount.textContent = (q ? '검색 결과 ' : '전체 글 ') + results.length + '개';
+    input.removeAttribute('aria-activedescendant');
     resultsEl.innerHTML = '';
     visibleItems = [];
     activeIndex = -1;
@@ -102,13 +110,13 @@
 
       var link = document.createElement('a');
       link.href = post.url;
+      link.tabIndex = -1;
       var title = document.createElement('span');
       title.className = 'command-palette-title';
       title.textContent = post.title;
       var meta = document.createElement('span');
       meta.className = 'command-palette-meta';
-      var category = (post.category && post.category[0]) || '';
-      meta.textContent = [post.date, category].filter(Boolean).join(' · ');
+      meta.textContent = [post.date, post.label].filter(Boolean).join(' · ');
       link.appendChild(title);
       link.appendChild(meta);
       li.appendChild(link);
@@ -125,32 +133,33 @@
     }
     if (activeIndex >= 0 && visibleItems[activeIndex]) {
       visibleItems[activeIndex].classList.remove('is-active');
+      visibleItems[activeIndex].setAttribute('aria-selected', 'false');
     }
     activeIndex = index;
     var item = visibleItems[activeIndex];
     item.classList.add('is-active');
+    item.setAttribute('aria-selected', 'true');
     input.setAttribute('aria-activedescendant', item.id);
     item.scrollIntoView({ block: 'nearest' });
   }
 
   function open() {
-    palette.hidden = false;
+    palette.showModal();
     document.body.style.overflow = 'hidden';
     input.value = '';
     render('');
     input.focus();
   }
 
-  function close() {
-    palette.hidden = true;
+  palette.addEventListener('close', function() {
     document.body.style.overflow = '';
-  }
+  });
 
   trigger.addEventListener('click', open);
 
   palette.addEventListener('click', function(e) {
-    if (e.target.closest('[data-palette-close]')) {
-      close();
+    if (e.target === palette || e.target.closest('[data-palette-close]')) {
+      palette.close();
     }
   });
 
@@ -159,6 +168,7 @@
   });
 
   input.addEventListener('keydown', function(e) {
+    if (e.isComposing || !visibleItems.length) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActive((activeIndex + 1) % visibleItems.length);
@@ -178,16 +188,14 @@
   });
 
   document.addEventListener('keydown', function(e) {
-    var isPaletteOpen = !palette.hidden;
+    if (e.isComposing) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (isPaletteOpen) {
-        close();
+      if (palette.open) {
+        palette.close();
       } else {
         open();
       }
-    } else if (e.key === 'Escape' && isPaletteOpen) {
-      close();
     }
   });
 })();
